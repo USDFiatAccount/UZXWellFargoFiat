@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZX | Premium Fiat Dashboard</title>
+
+<style>
+:root{
+ --gold:#e8bd58;
+ --gold2:#bd8b27;
+ --red:#a91f32;
+ --bg:#090b0e;
+ --panel:#15191e;
+ --line:#292e35;
+ --muted:#9da5af;
+ --white:#f6f6f4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101317;border-bottom:1px solid var(--line);
+ padding:17px 5%;display:flex;
+ align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:3px}
+.brand{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.demo{
+ background:#282116;color:var(--gold);
+ border:1px solid #755b2b;padding:7px 12px;
+ border-radius:20px;font-size:10px;font-weight:bold;
+}
+.container{max-width:1150px;margin:auto;padding:25px 18px 100px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.welcome h2{margin-bottom:5px}
+.muted{color:var(--muted);font-size:13px}
+.hero{
+ margin-top:25px;padding:30px;
+ border-radius:18px;
+ background:
+ radial-gradient(circle at 90% 10%,#5a431b 0,transparent 38%),
+ linear-gradient(120deg,#17191b,#252017);
+ border:1px solid #705728;
+ box-shadow:0 10px 35px #0008;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#c4b58d}
+.balance{font-size:clamp(30px,6vw,46px);font-weight:800;color:var(--gold);margin:20px 0 8px}
+.hero-bottom{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:12px;margin-top:25px;
+ padding-top:18px;border-top:1px solid #ffffff20;
+ font-size:12px;color:#c3c3c3;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:20px;
+}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ padding:20px;border-radius:14px;
+}
+.card h3{font-size:13px;color:var(--muted);font-weight:500}
+.card strong{font-size:23px;color:var(--white)}
+.symbol{font-size:25px;margin-bottom:10px}
+.gold{color:var(--gold)!important}
+.red{color:#e77a80!important}
+.section-title{
+ margin:30px 0 14px;font-size:17px;
+ display:flex;justify-content:space-between;
+}
+.actions{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+.action{
+ text-align:center;background:var(--panel);
+ border:1px solid var(--line);border-radius:12px;
+ padding:18px 5px;cursor:pointer;
+}
+.action:hover{border-color:var(--gold)}
+.action span{display:block;font-size:25px;margin-bottom:9px}
+.action b{font-size:11px}
+.wallet{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
+}
+.wallet .card{background:linear-gradient(135deg,#181a1e,#242016)}
+.transaction{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;overflow:hidden;
+}
+.tx{
+ padding:16px;display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ border-bottom:1px solid var(--line);
+}
+.tx:last-child{border:0}
+.tx-name{font-size:13px;font-weight:bold}
+.tx-date{font-size:11px;color:var(--muted);margin-top:5px}
+.tx-amount{font-size:13px;font-weight:bold;text-align:right}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.services{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.service{
+ padding:17px;background:var(--panel);
+ border:1px solid var(--line);border-radius:12px;
+}
+.service b{font-size:13px}
+.service p{font-size:11px;color:var(--muted);line-height:1.5}
+.status{color:#70c99b;font-size:11px}
+.notice{
+ background:#211d13;border:1px solid #65502a;
+ color:#cdbb8c;border-radius:10px;
+ padding:14px;font-size:11px;line-height:1.7;margin-top:25px;
+}
+footer{text-align:center;color:#626a73;font-size:11px;padding:25px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#111519;border-top:1px solid var(--line);
+ padding:13px 5px;z-index:20;
+}
+nav a{color:#aab0b8;text-decoration:none;font-size:10px;text-align:center}
+nav a span{display:block;font-size:19px;margin-bottom:4px}
+nav a.active{color:var(--gold)}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:30;align-items:center;justify-content:center;padding:20px;
+}
+.modal-box{
+ width:100%;max-width:380px;background:#181c21;
+ border:1px solid var(--gold2);border-radius:15px;padding:23px;
+}
+.modal-box h3{color:var(--gold)}
+.close{float:right;cursor:pointer;color:#aaa}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr 1fr}
+ .actions{grid-template-columns:1fr 1fr}
+ .welcome h2{font-size:18px}
+ .hero{padding:22px}
+ .wallet{grid-template-columns:1fr}
+ .container{padding:20px 13px 100px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">UZX</div>
+  <div class="brand">PREMIUM DIGITAL FINANCE</div>
+ </div>
+ <div class="demo">● DEMO MODE</div>
+</header>
+
+<main class="container">
+
+ <div class="welcome">
+  <div>
+   <h2>Account Overview</h2>
+   <div class="muted">Welcome to your UZX dashboard</div>
+  </div>
+  <div class="gold">◉ Secure UI</div>
+ </div>
+
+ <section class="hero">
+  <div class="hero-top">
+   <span class="eyebrow">UZX USD FIAT ACCOUNT</span>
+   <span>🏦</span>
+  </div>
+
+  <div class="balance">$5,609,755.00</div>
+  <div class="muted">Illustrative USD balance · Demo only</div>
+
+  <div class="hero-bottom">
+   <div>ACCOUNT TYPE<br><b>Premium Fiat</b></div>
+   <div>ACCOUNT STATUS<br><b class="gold">DEMO DISPLAY</b></div>
+   <div>CURRENCY<br><b>USD ($)</b></div>
+  </div>
+ </section>
+
+ <div class="grid">
+  <div class="card">
+   <div class="symbol">💳</div>
+   <h3>Checking Account</h3>
+   <strong>$25,000.00</strong>
+   <p class="muted">Illustrative balance</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🏦</div>
+   <h3>Savings Account</h3>
+   <strong>$80,500.00</strong>
+   <p class="muted">Illustrative balance</p>
+  </div>
+  <div class="card">
+   <div class="symbol">₿</div>
+   <h3>Digital Wallet</h3>
+   <strong class="gold">$12,450.00</strong>
+   <p class="muted">Illustrative value</p>
+  </div>
+ </div>
+
+ <h3 class="section-title">Quick Banking Services</h3>
+
+ <div class="actions">
+  <div class="action" onclick="openModal('Transfer')">
+   <span>↗️</span><b>Transfer</b>
+  </div>
+  <div class="action" onclick="openModal('Deposit')">
+   <span>💵</span><b>Deposit</b>
+  </div>
+  <div class="action" onclick="openModal('Payments')">
+   <span>💳</span><b>Payments</b>
+  </div>
+  <div class="action" onclick="openModal('Statements')">
+   <span>📄</span><b>Statements</b>
+  </div>
+ </div>
+
+ <h3 class="section-title">Wallet Overview</h3>
+ <div class="wallet">
+  <div class="card">
+   <div class="symbol">🌐</div>
+   <h3>UZX Digital Assets</h3>
+   <strong class="gold">$8,250.00</strong>
+   <p class="muted">Illustrative wallet value</p>
+  </div>
+  <div class="card">
+   <div class="symbol">⛏️</div>
+   <h3>Mining Activity</h3>
+   <strong>Demo Active</strong>
+   <p class="muted">No real mining connected</p>
+  </div>
+ </div>
+
+ <h3 class="section-title">
+  Recent Transactions
+  <span class="muted">Demo History</span>
+ </h3>
+
+ <div class="transaction">
+  <div class="tx">
+   <div>
+    <div class="tx-name">💰 Account Credit</div>
+    <div class="tx-date">December 10, 2026</div>
+   </div>
+   <div class="tx-amount gold">+$2,500.00</div>
+  </div>
+  <div class="tx">
+   <div>
+    <div class="tx-name">💳 Payment Activity</div>
+    <div class="tx-date">December 09, 2026</div>
+   </div>
+   <div class="tx-amount red">-$350.00</div>
+  </div>
+  <div class="tx">
+   <div>
+    <div class="tx-name">🌐 Wallet Activity</div>
+    <div class="tx-date">December 08, 2026</div>
+   </div>
+   <div class="tx-amount gold">+$850.00</div>
+  </div>
+ </div>
+
+ <h3 class="section-title">Account Services</h3>
+ <div class="services">
+  <div class="service">
+   <b>🔐 Security Center</b>
+   <p>Security interface and account protection information.</p>
+   <span class="status">● Demo interface</span>
+  </div>
+  <div class="service">
+   <b>👤 Personal Profile</b>
+   <p>Profile and personal account information display.</p>
+   <span class="status">● Demo interface</span>
+  </div>
+  <div class="service">
+   <b>📑 Account Details</b>
+   <p>Account type and currency information.</p>
+   <span class="status">● Demo interface</span>
+  </div>
+  <div class="service">
+   <b>📞 Customer Support</b>
+   <p>Support information and help center interface.</p>
+   <span class="status">● Demo interface</span>
+  </div>
+ </div>
+
+ <div class="notice">
+  IMPORTANT: UZX is an independent visual demonstration.
+  This dashboard is not affiliated with or operated by Wells Fargo.
+  All displayed balances and transaction records are fictional.
+  No actual banking, deposits, withdrawals or transfers are available.
+ </div>
+
+</main>
+
+<nav>
+ <a href="#" class="active"><span>⌂</span>Home</a>
+ <a href="#wallet"><span>₿</span>Wallet</a>
+ <a href="#transactions"><span>↔</span>Activity</a>
+ <a href="#services"><span>⚙</span>Services</a>
+</nav>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <span class="close" onclick="closeModal()">✕</span>
+  <h3 id="modalTitle">Banking Service</h3>
+  <p class="muted" id="modalText">
+   This is a visual demonstration only.
+  </p>
+  <button onclick="closeModal()">CLOSE</button>
+ </div>
+</div>
+
+<footer>
+ UZX PREMIUM FINANCE · INDEPENDENT DEMO · 2026
+</footer>
+
+<script>
+function openModal(service){
+ document.getElementById("modalTitle").textContent=service;
+ document.getElementById("modalText").textContent=
+ service+" is a visual demo feature. No real banking transaction is performed.";
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
