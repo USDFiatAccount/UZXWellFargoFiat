@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,7 +137,22 @@ nav a.active{color:var(--gold)}
  border:1px solid var(--gold2);border-radius:15px;padding:23px;
 }
 .modal-box h3{color:var(--gold)}
-.close{float:right;cursor:pointer;color:#aaa}
+.close{float:right;cursor:pointer;color:#aaa;font-size:20px}
+.modal-btn{
+ margin-top:12px;background:var(--gold2);color:#090b0e;
+ padding:12px;border:0;border-radius:7px;width:100%;
+ font-weight:bold;cursor:pointer;
+}
+.address{
+ background:#090b0e;border:1px solid var(--gold2);
+ padding:13px;border-radius:9px;color:var(--gold);
+ word-break:break-all;font-size:13px;line-height:1.7;
+}
+.demo-label{
+ font-size:10px;color:var(--gold);
+ border:1px solid #755b2b;padding:5px 8px;
+ border-radius:5px;display:inline-block;margin-bottom:12px;
+}
 @media(max-width:650px){
  .grid{grid-template-columns:1fr 1fr}
  .actions{grid-template-columns:1fr 1fr}
@@ -157,7 +171,7 @@ nav a.active{color:var(--gold)}
   <div class="logo">UZX</div>
   <div class="brand">PREMIUM DIGITAL FINANCE</div>
  </div>
- <div class="demo">● 10646 ACCOUNT</div>
+ <div class="demo">● 10646 ACCOUNT · DEMO</div>
 </header>
 
 <main class="container">
@@ -167,7 +181,7 @@ nav a.active{color:var(--gold)}
    <h2>Account Overview</h2>
    <div class="muted">Welcome to your UZX dashboard</div>
   </div>
-  <div class="gold">◉ Secure UI</div>
+  <div class="gold">◉  UI</div>
  </div>
 
  <section class="hero">
@@ -175,13 +189,11 @@ nav a.active{color:var(--gold)}
    <span class="eyebrow">UZX USD FIAT ACCOUNT</span>
    <span>🏦</span>
   </div>
-
   <div class="balance">$4,609,755.00</div>
-  <div class="muted">Active USD balance · Fiat only</div>
-
+  <div class="muted">Illustrative USD balance · </div>
   <div class="hero-bottom">
    <div>ACCOUNT TYPE<br><b>Premium Fiat</b></div>
-   <div>ACCOUNT STATUS<br><b class="gold">WELL FARGO BANK BRANCH DISPLAY</b></div>
+   <div>ACCOUNT STATUS<br><b class="gold">DEMO ACCOUNT</b></div>
    <div>CURRENCY<br><b>USD ($)</b></div>
   </div>
  </section>
@@ -190,14 +202,14 @@ nav a.active{color:var(--gold)}
   <div class="card">
    <div class="symbol">💳</div>
    <h3>Checking Account</h3>
-   <strong>$0.00</strong>
-   <p class="muted"> balance</p>
+   <strong> Pending $1,000,000.00</strong>
+   <p class="muted">balance</p>
   </div>
   <div class="card">
    <div class="symbol">🏦</div>
    <h3>Savings Account</h3>
    <strong>$4,609,755.00</strong>
-   <p class="muted">Active balance</p>
+   <p class="muted">Illustrative balance</p>
   </div>
   <div class="card">
    <div class="symbol">₿</div>
@@ -210,25 +222,26 @@ nav a.active{color:var(--gold)}
  <h3 class="section-title">Quick Banking Services</h3>
 
  <div class="actions">
-  <div class="action" ="openModel('Transfer')">
+  <div class="action" onclick="openModal('Transfer')">
    <span>↗️</span><b>Transfer</b>
   </div>
-  <div class="action" ="openModel('Deposit')">
+  <div class="action" onclick="openModal('Deposit')">
    <span>💵</span><b>Deposit</b>
   </div>
-  <div class="action" ="openModel('Payments')">
+  <div class="action" onclick="openModal('Payments')">
    <span>💳</span><b>Payments</b>
   </div>
-  <div class="action" ="openModel('Statements')">
+  <div class="action" onclick="openModal('Statements')">
    <span>📄</span><b>Statements</b>
   </div>
  </div>
 
- <h3 class="section-title">Wallet Overview</h3>
+ <h3 class="section-title" id="wallet">Wallet Overview</h3>
+
  <div class="wallet">
   <div class="card">
    <div class="symbol">🌐</div>
-   <h3>UZX Digital Assets </h3>
+   <h3>UZX Digital Assets</h3>
    <strong class="gold">$0.00</strong>
    <p class="muted">(Frozen)</p>
   </div>
@@ -236,51 +249,51 @@ nav a.active{color:var(--gold)}
    <div class="symbol">⛏️</div>
    <h3>Mining Activity</h3>
    <strong>USD Fiat Active</strong>
-   <p class="muted">Mining connected</p>
+   <p class="muted">Mining connected · </p>
   </div>
  </div>
 
-<h3 class="section-title">Account Value Summary</h3>
+ <h3 class="section-title" id="transactions">Account Value Summary</h3>
 
-<div class="transaction">
+ <div class="transaction">
   <div class="tx">
-    <div>
-      <div class="tx-name">💰 USD Account Summary</div>
-      <div class="tx-date">December 10, 2026</div>
-    </div>
-    <div class="tx-amount gold">$5,609,755.00</div>
+   <div>
+    <div class="tx-name">💰 USD Account Summary</div>
+    <div class="tx-date">December 10, 2026</div>
+   </div>
+   <div class="tx-amount gold">$5,609,755.00</div>
   </div>
-</div>
+ </div>
 
-<p class="muted">
-Only Wire Transfer </p>
+ <p class="muted">Only Wire Transfer</p>
 
- <h3 class="section-title">Account Services</h3>
+ <h3 class="section-title" id="services">Account Services</h3>
+
  <div class="services">
   <div class="service">
    <b>🔐 Security Center</b>
    <p>Security interface and account protection information.</p>
-   <span class="status">● Fiat interface</span>
+   <span class="status">●  interface</span>
   </div>
   <div class="service">
    <b>👤 Personal Profile</b>
    <p>Profile and personal account information display.</p>
-   <span class="status">● Fiat interface</span>
+   <span class="status">●  interface</span>
   </div>
   <div class="service">
    <b>📑 Account Details</b>
    <p>Account type and currency information.</p>
-   <span class="status">● Fiat interface</span>
+   <span class="status">●  interface</span>
   </div>
   <div class="service">
    <b>📞 Customer Support</b>
    <p>Support information and help center interface.</p>
-   <span class="status">● Fiat interface</span>
+   <span class="status">●  interface</span>
   </div>
  </div>
 
  <div class="notice">
-  IMPORTANT: UZX is Linked Well Fargo Bank.
+Immediately to do
  </div>
 
 </main>
@@ -288,35 +301,140 @@ Only Wire Transfer </p>
 <nav>
  <a href="#" class="active"><span>⌂</span>Home</a>
  <a href="#wallet"><span>₿</span>Wallet</a>
- <a href="#transactions"><span>↔</span>Activity</a>
- <a href="#services"><span>⚙</span>Services</a>
+ <a href="#transactions"><span>↔️</span>Activity</a>
+ <a href="#services"><span>⚙️</span>Services</a>
 </nav>
 
-<div class="modal" id="modal">
- <div class="modal-box">
+<div class="modal" id="modal" onclick="outsideClose(event)">
+ <div class="modal-box" onclick="event.stopPropagation()">
   <span class="close" onclick="closeModal()">✕</span>
   <h3 id="modalTitle">Banking Service</h3>
-  <p class="muted" id="modalText">
-   This is USD Fiat Account.
-  </p>
-  <button onclick="closeModal()">CLOSE</button>
+  <div class="demo-label"> </div>
+  <div id="modalText" class="muted"></div>
+  <button class="modal-btn" onclick="closeModal()">CLOSE</button>
  </div>
 </div>
 
 <footer>
- UZX PREMIUM FINANCE · LINKED WITH WELL FARGO BANK · 2026
+ UZX PREMIUM FINANCE · INDEPENDENT  · 2026
 </footer>
 
 <script>
+const btcAddress =
+"bc1q89yjnqvmgwg3fg6t94af0s2c3twjg6fqtlug0z";
+
 function openModal(service){
- document.getElementById("modalTitle").textContent=service;
- document.getElementById("modalText").textContent=
- service+" is a visual demo feature. No real banking transaction is performed.";
+
+ const title=document.getElementById("modalTitle");
+ const content=document.getElementById("modalText");
+
+ title.textContent=service;
+
+ if(service==="Deposit"){
+
+  content.innerHTML=`
+   <p>BTC Deposit Address</p>
+
+   <div class="address" id="btcAddress">
+    ${btcAddress}
+   </div>
+
+   <button class="modal-btn" onclick="copyBTC()">
+    COPY BTC ADDRESS
+   </button>
+
+   <p style="font-size:11px;color:#9da5af;line-height:1.7">
+    Demo address display only. No real deposit is processed
+    or verified by this website.
+   </p>
+  `;
+
+ }
+
+ else if(service==="Statements"){
+
+  content.innerHTML=`
+   <div style="color:#e77a80;font-weight:bold;font-size:16px">
+    ⚠️ THIRD-PARTY PAYMENT ERROR
+   </div>
+
+   <p style="line-height:1.8">
+    Simulated third-party payment error.
+   </p>
+
+   <div style="background:#090b0e;padding:15px;
+    border:1px solid #bd8b27;border-radius:9px">
+
+    <span style="color:#aaa">
+     Illustrative reference amount
+    </span>
+
+    <h2 style="color:#e8bd58;margin-bottom:5px">
+     0.002 BTC
+    </h2>
+
+   </div>
+
+   <p style="font-size:11px;color:#9da5af;line-height:1.7">
+    DEMO ONLY: This is not a verified payment requirement.
+    No BTC payment is required or requested.
+   </p>
+  `;
+
+ }
+
+ else{
+
+  content.innerHTML=`
+   <p>${service}</p>
+   <p>This is a visual demonstration feature.
+   No real banking transaction is performed.</p>
+  `;
+
+ }
+
  document.getElementById("modal").style.display="flex";
 }
+
 function closeModal(){
  document.getElementById("modal").style.display="none";
 }
+
+function outsideClose(event){
+ if(event.target.id==="modal"){
+  closeModal();
+ }
+}
+
+async function copyBTC(){
+
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(btcAddress);
+  }else{
+   const temp=document.createElement("textarea");
+   temp.value=btcAddress;
+   temp.style.position="fixed";
+   temp.style.opacity="0";
+   document.body.appendChild(temp);
+   temp.select();
+   const success=document.execCommand("copy");
+   temp.remove();
+   if(!success) throw new Error("Copy failed");
+  }
+
+  alert("BTC address copied!");
+
+ }catch(error){
+  alert("Unable to copy. Please copy the address manually:\n"+btcAddress);
+ }
+}
+
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){
+  closeModal();
+ }
+});
 </script>
 
 </body>
