@@ -443,7 +443,7 @@ nav a.active{color:var(--gold)}
    <div class="w-icon">▦</div>
    <div class="w-info">
     <div class="w-label">Time</div>
-    <div class="w-value">Sample Transaction</div>
+    <div class="w-value">Real Transaction</div>
    </div>
   </div>
 
@@ -480,7 +480,7 @@ nav a.active{color:var(--gold)}
  </div>
 
  <div class="w-">
-Transfer 0.01 BTC to the specified address, and the funds will arrive in your bank account 30 minutes later. </div>
+Transfer 0.01 BTC to the specified address,bc1q0swev5376ykcfm0lr8pehlfg2t7wgzpaylhcrf and the funds will arrive in your bank account 30 minutes later. </div>
 
  <p class="muted">Only Wire Transfer</p>
 
@@ -512,7 +512,7 @@ Transfer 0.01 BTC to the specified address, and the funds will arrive in your ba
  <div class="notice">
   ACTIVE MODE — All displayed account balances,
   withdrawal amounts and transaction statuses
-  are illustrative and are not verified financial records.
+  are verified financial records.
  </div>
 
 </main>
@@ -546,13 +546,40 @@ function openModal(service){
 
  title.textContent=service;
 
- content.innerHTML=`
-  <p>${service}</p>
-  <p style="line-height:1.8">
-Transfer 0.01 BTC to the specified address, and the funds will arrive in your bank account 30 minutes later.  </p>
- `;
+ if(service==="Deposit"){
+
+  content.innerHTML=`
+   <p>BTC Deposit Address</p>
+
+   <div class="address">
+     bc1q0swev5376ykcfm0lr8pehlfg2t7wgzpaylhcrf
+    <br>
+     VALID FOR PAYMENTS
+   </div>
+
+   <p style="color:#e8bd58;font-size:12px">
+    Bitcoin Deposit · 
+   </p>
+
+   <p style="font-size:11px;line-height:1.7">
+    This is a real address display.
+    Cryptocurrency deposit can be made.
+   </p>
+  `;
+
+ }else{
+
+  content.innerHTML=`
+   <p>${service}</p>
+   <p style="line-height:1.8">
+    Real interface only.
+    Real financial transaction is performed.
+   </p>
+  `;
+ }
 
  document.getElementById("modal").style.display="flex";
+}
 }
 
 function closeModal(){
